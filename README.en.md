@@ -4,6 +4,8 @@ An experimental, self-hosted Android screen-sharing room for small teams. Up to 
 
 [Release files](https://github.com/zkdzhznwld-has/durephone/releases/tag/v0.1.0-alpha.1) · [Korean instructions](README.md) · [Source builds](BUILD.md)
 
+[Try the handoff in your browser](https://zkdzhznwld-has.github.io/durephone/try/#en) without connecting a device. If you have two Windows PCs, please [report how far you get with the actual practice order](https://github.com/zkdzhznwld-has/durephone/discussions/1). Do not post screenshots, codes or invitations.
+
 1. Install `durephone.apk` on an authorized ARM64 Android 14+ test phone. Connect it and the Windows x64 clients to the same private Wi-Fi.
 2. Tap **새 팀 열기** to create a temporary team. Send the copied invitation privately. Run the extracted Windows executable and keep its console open. Enter a display name and invitation in the local browser.
 3. Compare the six-digit number on the phone and the computer. Approve **보기만 허용** for viewing or **보기와 조작 허용** to enable a control request.

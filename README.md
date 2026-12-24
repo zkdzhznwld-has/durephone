@@ -2,7 +2,9 @@
 
 업무용 안드로이드 한 대를 최대 세 명이 함께 보고, 한 명씩 조작하는 실험용 프로그램입니다. 폰에서 임시 팀을 열고 각자 Windows PC에서 참여합니다. 같은 사설 네트워크에서 직접 연결하며 별도 중계 서버나 회원 가입이 필요 없습니다.
 
-**[첫 시험판 다운로드](https://github.com/zkdzhznwld-has/durephone/releases/tag/v0.1.0-alpha.1)** · [English](README.en.md) · [빌드 방법](BUILD.md) · [안전한 시험 범위](SECURITY.md) · [MIT](LICENSE)
+**[설치 없이 인계 연습하기](https://zkdzhznwld-has.github.io/durephone/try/)** · [시험판 다운로드](https://zkdzhznwld-has.github.io/durephone/) · [English](README.en.md) · [빌드 방법](BUILD.md) · [안전한 시험 범위](SECURITY.md) · [MIT](LICENSE)
+
+[PC 두 대로 가상 주문을 이어받을 팀을 찾습니다.](https://github.com/zkdzhznwld-has/durephone/discussions/1) 미리보기에서는 실제 휴대폰에 연결하지 않습니다.
 
 > **알파 버전입니다.** 먼저 가상 주문을 사용하세요. 실제 기기에서 검증한 범위는 앱 안의 연습 주문과 Windows 통신입니다. 다른 앱의 화면 캡처와 접근성 터치 전달은 구현했지만 실기기에서 검증하지 않았습니다. 개인 정보, 실제 고객 자료, 로그인·인증·결제 화면을 사용하지 마세요.
 

@@ -9,6 +9,13 @@
 <meta name="description" content="안드로이드 한 대와 Windows PC를 연결하세요. 최대 세 명이 보고 한 명씩 조작하는 오픈소스 시험판입니다.">
 <link rel="canonical" href="https://zkdzhznwld-has.github.io/durephone/">
 <meta property="og:title" content="두레폰 · 업무폰 한 대를 팀과 함께">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zkdzhznwld-has.github.io/durephone/">
+<meta property="og:image" content="https://zkdzhznwld-has.github.io/durephone/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="두레폰에서 검수 담당자와 포장 담당자가 업무폰 한 대를 번갈아 조작하는 순서">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="같은 와이파이에서 연습 주문을 검수하고 다음 사람에게 넘겨 보세요. 안드로이드와 Windows용 무료 시험판입니다.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#242439;font:16px/1.65 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;letter-spacing:-.035em}
@@ -19,6 +26,8 @@ i{width:22px;height:29px;border-radius:7px;background:#5140b9;box-shadow:8px 4px
 .hero{background:#242442;color:#fff;border-radius:25px;padding:clamp(24px,5vw,54px);display:flex;align-items:center;justify-content:space-between;gap:38px}
 h1,h2,p{margin:0}h1{line-height:1.28;letter-spacing:-.065em;font-size:clamp(1.95rem,4.6vw,3.2rem);margin:12px 0 18px}h1 span,.tag{color:#c4f2a2}
 .tag{font-weight:700;font-size:15px}.hero p{color:#deddf2;font-size:17px;max-width:540px}
+.try{display:inline-block;color:#242442;background:#c4f2a2;border-radius:11px;text-decoration:none;margin-top:22px;padding:11px 19px}.try:hover{background:#dcffc0}
+.invite{background:#ebe9ff;border-radius:18px;margin-top:24px;padding:22px 25px}.invite p{margin:6px 0 12px}
 figure{padding:14px;background:#fff;border-radius:18px;margin:0;min-width:190px}img{display:block;width:175px}figcaption{text-align:center;font-size:14px;color:#343451;font-weight:650}
 section{padding:27px 4px 0}
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -34,9 +43,10 @@ footer{margin-top:26px;padding:20px 0 32px;border-top:1px solid #dddeea}
 <main>
 <div class="hero"><div><div class="tag">무료 오픈소스 · 0.1.0 알파 1</div>
 <h1>업무폰은 한 대,<br><span>조작은 한 명씩.</span></h1>
-<p>같은 와이파이에서 최대 세 명이 화면을 함께 봅니다. 한 사람이 상품을 검수하면 다음 사람이 이어서 포장을 확인해 보세요.</p></div>
+<p>같은 와이파이에서 최대 세 명이 화면을 함께 봅니다. 한 사람이 상품을 검수하면 다음 사람이 이어서 포장을 확인해 보세요.</p>
+<a class="try" href="try/">설치 없이 인계 연습하기 →</a></div>
 <figure><img src="get.svg" alt="현재 다운로드 페이지를 여는 QR 코드"><figcaption>휴대폰에서 이 페이지 열기</figcaption></figure></div>
-<section class="apps" aria-label="다운로드">
+<section id="download" class="apps" aria-label="다운로드">
 <article><h2>1. 안드로이드에서 팀 만들기</h2><p>Android 14 이상 ARM64 기기에서 설치합니다. ‘새 팀 열기’를 누르고 참여할 사람에게만 초대를 전달하세요.</p>
 <a href="https://github.com/zkdzhznwld-has/durephone/releases/download/v0.1.0-alpha.1/durephone.apk">휴대폰 앱 받기 (APK)</a></article>
 <article><h2>2. Windows PC에서 참여하기</h2><p>64비트 Windows에서 압축을 풀고 durephone.exe를 실행합니다. 열린 브라우저에 이름과 초대 내용을 넣으세요.</p>
@@ -48,6 +58,9 @@ footer{margin-top:26px;padding:20px 0 32px;border-top:1px solid #dddeea}
 <li>휴대폰에서 <b>연습 주문 열기</b>를 누릅니다. 화면 녹화와 접근성 권한이 필요 없습니다.</li>
 <li>첫 번째 PC에서 조작을 시작해 검수를 완료하고 반납합니다. 다음 PC에서 조작을 시작해 포장을 확인합니다.</li>
 <li>휴대폰에서 연습을 끝내고 <b>팀 닫기</b>를 누릅니다. PC에서도 콘솔을 닫습니다.</li></ol></section>
+<section class="invite"><h2>서로 다른 PC 두 대에서 시험할 팀을 찾습니다</h2>
+<p>가상 주문을 어디까지 진행했는지, 어느 단계가 불편했는지 한 줄로 알려 주세요. PC 한 대에서 연결만 해 본 의견도 환영합니다. 초대문이나 실제 화면은 올리지 마세요.</p>
+<a href="https://github.com/zkdzhznwld-has/durephone/discussions/1">체험 모집 글과 댓글 보기 →</a></section>
 </main>
 <footer><a href="https://github.com/zkdzhznwld-has/durephone/issues/new?template=practice.yml">연습 결과 알려주기</a><a href="https://github.com/zkdzhznwld-has/durephone/releases/tag/v0.1.0-alpha.1">배포 기록과 파일 검증값</a><a href="https://github.com/zkdzhznwld-has/durephone">GitHub · MIT</a></footer>
 </body></html>
