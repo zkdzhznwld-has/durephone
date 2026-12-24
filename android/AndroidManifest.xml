@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.durephone.mobile" android:versionCode="1" android:versionName="0.1.0">
+  <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
+  <application android:label="두레폰" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:icon="@drawable/mark" android:allowBackup="false" android:usesCleartextTraffic="false" android:extractNativeLibs="true">
+    <activity android:name=".Main" android:exported="true" android:excludeFromRecents="true" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <service android:name=".Cast" android:foregroundServiceType="mediaProjection" android:exported="false" android:stopWithTask="true"/>
+    <service android:name=".Point" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true" android:label="두레폰 · 선택한 앱 조작">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/gestures"/>
+    </service>
+  </application>
+</manifest>

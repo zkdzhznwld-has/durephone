@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두레폰 · 팀에 참여하기</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f9;color:#222338;font:16px/1.6 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.035em;margin:0;word-break:keep-all}
+[hidden]{display:none!important}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 auto 20px;max-width:1060px;padding:18px 20px}
+header strong{font-size:22px;letter-spacing:-.06em;display:flex;align-items:center;gap:12px}header i{width:21px;height:29px;border-radius:7px;background:#4d40bb;box-shadow:8px 4px #b8eb9b;margin-right:9px}small{color:#62637a;font-size:14px}
+main{width:min(100% - 28px,1020px);margin:auto}
+article,aside{background:white;border:1px solid #dedfea;border-radius:22px;padding:32px}
+article{max-width:520px;margin:6vh auto 0}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-.065em}h2{font-size:21px;overflow-wrap:anywhere}
+p{color:#65657b;margin-top:8px}label{display:block;font-weight:650;margin:20px 0 7px}
+input,button,textarea{font:inherit;letter-spacing:inherit;width:100%;border:1px solid #c9c9d9;border-radius:10px;padding:12px 14px;background:white;color:inherit}
+textarea{font:15px/1.6 monospace;resize:vertical;overflow-wrap:anywhere}
+button{cursor:pointer;font-weight:700}button:hover{border-color:#5040b9}button:disabled{opacity:.5;cursor:default}
+.primary{background:#5040b9;color:white;border-color:#5040b9;margin:24px 0 10px}
+#err,#warn{color:#9e3f21;font-size:15px}#session{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);align-items:start;gap:22px;padding-bottom:24px}
+#stage{background:#252541;border-radius:23px;min-height:510px;height:calc(100vh - 125px);display:grid;place-items:center;overflow:hidden;position:relative;padding:10px}
+#blank{color:#f5f4ff;text-align:center;padding:20px}
+img{max-width:100%;max-height:100%;height:100%;min-height:0;object-fit:contain;touch-action:none;user-select:none;display:block}
+nav{margin-top:20px}#role{display:inline-block;padding:5px 12px;border-radius:8px;background:#efedff;color:#513eaa;font-size:14px;font-weight:700}
+#id{font-size:25px;letter-spacing:.05em;color:#42369c}
+hr{border:none;border-top:1px solid #e5e6f0;margin:21px 0}
+kbd{color:#494867;font:inherit;font-size:14px}
+@media(max-width:740px){#session{grid-template-columns:1fr}#stage{height:55vh;min-height:350px}article,aside{padding:20px}header{margin-bottom:0}}
+</style></head>
+<body><header><strong><i></i>두레폰</strong><small>같은 네트워크에서 함께 쓰는 안드로이드</small></header>
+<main><article id="entry"><h1>팀에 참여하기</h1>
+<p>휴대폰에서 팀을 열고 초대 내용을 복사해 주세요. 참여하려면 휴대폰 담당자의 승인이 필요합니다.</p>
+<form id="join" autocomplete="off"><label for="name">표시 이름</label><input id="name" placeholder="예) 포장 담당" required maxlength="22">
+<label for="invite">휴대폰에서 받은 초대 내용</label><textarea id="invite" rows="3" spellcheck="false" required maxlength="105" placeholder="주소와 초대 키 전체를 붙여넣으세요"></textarea>
+<button id="connect" class="primary">참여 요청</button></form><p id="err" role="alert"></p>
+<small>초대 내용은 비공개로 전달하세요. 휴대폰에서 팀을 닫으면 해당 초대는 만료됩니다.</small></article>
+<div id="session" hidden>
+<div id="stage"><p id="blank">휴대폰의 승인을 기다리고 있습니다.</p><img id="screen" alt="공유 중인 휴대폰 화면" draggable="false" hidden></div>
+<aside><div class="row"><span id="role"></span><small id="total"></small></div><br>
+<h2 id="team"></h2><p id="status"></p><hr>
+<div class="row"><b>내 확인 번호</b><strong id="id"></strong></div>
+<small>이 번호가 휴대폰에 표시된 요청과 일치하는지 담당자와 확인하세요.</small>
+<button id="drive" class="primary" hidden></button><p id="warn" role="status"></p>
+<nav><button id="quit">팀에서 나가기</button></nav>
+<hr><small>클릭은 터치, 드래그는 밀기입니다. 다른 탭으로 이동하면 이 참여 연결은 종료됩니다. 창을 닫기 전에 조작권을 반납하세요.</small>
+</aside></div></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),img=el('screen'),token=location.hash.slice(1);
+let generation=0,active=false,mine=false,seq=0,blob='',down=null,pollTimer;
+async function post(route,data) {
+ const res=await fetch(route,{method:'POST',headers:{'X-Dure':token,'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',keepalive:route==='/leave'});
+ if(!res.ok)throw Error();
+ return route==='/frame'?res.blob():res.json();
+}
+function clear(text){
+ seq=0;down=null;img.hidden=true;img.removeAttribute('src');if(blob)URL.revokeObjectURL(blob);blob='';
+ el('blank').hidden=false;el('blank').textContent=text;
+}
+function end(reason=''){
+ active=false;mine=false;generation++;clearTimeout(pollTimer);clear('');
+ el('session').hidden=true;el('entry').hidden=false;el('err').textContent=reason;el('connect').disabled=false;
+ post('/leave',{}).catch(()=>{});
+}
+function show(s){
+ const room=s.room;
+ mine=!!room?.mine;
+ el('id').textContent=s.id;
+ el('team').textContent=room?room.team:'승인 대기 중';
+ el('role').textContent=['승인 대기','보기 전용','보기 · 조작'][s.role];
+ el('total').textContent=room?room.count+'명 참여':'';
+ el('status').textContent=!room?'확인 번호를 휴대폰 담당자에게 알려 주세요.':mine?'내가 조작 중 · 남은 시간 '+Math.ceil(room.seconds/60)+'분':room.driver?room.driver+' 님이 조작 중입니다.':'현재 조작자가 없습니다.';
+ el('drive').hidden=s.role!==2;
+ el('drive').disabled=!!room?.driver&&!mine;
+ el('drive').textContent=mine?'조작권 반납':room?.driver?'반납 대기 중':'조작 시작';
+ img.style.cursor=mine?'crosshair':'default';
+ if(!room?.visible)clear(room?'기기에서 공유할 화면을 열어 주세요.':'휴대폰의 승인을 기다리고 있습니다.');
+}
+async function poll(g){
+ if(!active||g!==generation)return;
+ try{
+ const s=await post('/rpc',{op:'state'});
+ if(g!==generation)return;
+ show(s);
+ if(s.room?.visible&&s.room.seq!==seq){
+ const data=await post('/frame',{op:'frame',seq});
+ if(g!==generation)return;
+ if(data.size){
+ if(blob)URL.revokeObjectURL(blob);blob=URL.createObjectURL(data);img.src=blob;img.hidden=false;el('blank').hidden=true;seq=s.room.seq;
+ }}
+ pollTimer=setTimeout(()=>poll(g),s.room?.visible?105:350);
+ }catch{if(g===generation)end('연결이 종료됐습니다. 새 초대가 필요하면 휴대폰 담당자에게 문의하세요.')}
+}
+el('join').onsubmit=async event=>{
+ event.preventDefault();const g=++generation;el('err').textContent='';el('connect').disabled=true;
+ try{await post('/join',{invite:el('invite').value.trim(),name:el('name').value.trim()});
+ if(g!==generation||document.hidden){end();return}
+ el('invite').value='';el('warn').textContent='';active=true;el('entry').hidden=true;el('session').hidden=false;poll(g);
+ }catch{end('연결할 수 없습니다. 같은 와이파이인지, 초대 내용과 이름이 맞는지, 세 명이 이미 접속했는지 확인하세요.')}
+};
+async function command(op,points){
+ const g=generation;if(!active)return;
+ try{const s=await post('/rpc',{op,points,seq});if(g!==generation)return;show(s);
+ el('warn').textContent=s.ok?'':'현재 요청을 처리할 수 없습니다. 조작권과 휴대폰을 확인하세요.';}
+ catch{if(g===generation)end('휴대폰과 연결이 끊겼습니다.')}
+}
+el('drive').onclick=()=>command(mine?'give':'take');el('quit').onclick=()=>end();
+function point(e){
+ const b=img.getBoundingClientRect(),k=Math.min(b.width/img.naturalWidth,b.height/img.naturalHeight);
+ const w=k*img.naturalWidth,h=k*img.naturalHeight;
+ const x=(e.clientX-b.x-(b.width-w)/2)/w,y=(e.clientY-b.y-(b.height-h)/2)/h;
+ if(!(x>=0&&x<=1&&y>=0&&y<=1))return null;
+ return [Math.round(x*10000),Math.round(y*10000)];
+}
+img.onpointerdown=e=>{if(!mine||e.button!==0)return;const a=point(e);if(a){img.setPointerCapture(e.pointerId);down=[...a,performance.now()]}};
+img.onpointerup=e=>{const a=down;down=null;const b=point(e);if(mine&&a&&b)command('touch',[a[0],a[1],...b,Math.min(1000,Math.max(50,Math.round(performance.now()-a[2])))])};
+img.onpointercancel=()=>down=null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)end('화면을 벗어나 연결을 종료했습니다.')});
+window.addEventListener('pagehide',()=>{if(active)end()});
+</script></body></html>

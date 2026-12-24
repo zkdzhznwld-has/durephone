@@ -1,0 +1,33 @@
+name: 연습 주문 사용 결과
+description: 연결과 인계 과정에서 무엇이 됐는지 알려 주세요.
+title: "[연습] "
+body:
+  - type: markdown
+    attributes:
+      value: "초대, 주소, 개인정보, 실제 화면과 로그는 올리지 마세요. 가상 주문으로만 답변해 주세요."
+  - type: dropdown
+    id: result
+    attributes:
+      label: 어디까지 진행됐나요?
+      options:
+        - 팀 만들기 전
+        - PC 연결
+        - 휴대폰 승인
+        - 화면 보기
+        - 검수 후 조작권 반납
+        - 다음 사람이 포장 확인
+        - 팀 종료
+    validations:
+      required: true
+  - type: input
+    id: count
+    attributes:
+      label: 실제 휴대폰과 PC 수, OS 주 버전
+      placeholder: "예) 안드로이드 15 한 대, Windows 11 두 대"
+  - type: textarea
+    id: note
+    attributes:
+      label: 무엇이 편했거나 어려웠나요?
+      description: 실제 주문이나 개인 정보 없이 한 문장으로 적어 주세요.
+    validations:
+      required: true
